@@ -431,7 +431,7 @@ function airOf(){if(air1&&air1.context===ac)return air1;const n=ac.sampleRate*1.
 let warm=0;const warmUp=()=>{if(warm)return;warm=1;const q=Object.keys(REC),go=()=>{const k=q.shift();if(!k||!ac)return;try{bake(k)}catch{}setTimeout(go,30)};setTimeout(go,60)};
 function voiceOf(k,v){const L=bake(k),s=ac.createBufferSource(),g=ac.createGain();s.buffer=L[random()*L.length|0];s.playbackRate.value=k=='suu'?1:1+noiz()*.055;g.gain.value=VOL[k]*v;s.connect(g);g.connect(bus());g.connect(airOf());s.start(ac.currentTime+.004)}
 let mute=0;for(const e of['pointerdown','pointermove','pointerup'])addEventListener(e,q=>{if(q.target===cv||q.target===$('crack')){mute=1;setTimeout(()=>mute=0,0)}},true);
-const sfx=(k,v=1)=>{if(mute||talk||paint||!ac||!snd||ac.state!='running'||!REC[k])return;const own={laugh:'giggle',ouch:'poke',huff:'giggle'}[k];if(own&&window.VOICE){if(!spk)chatter(own,2.5,min(.85,.55+.3*v));return}voiceOf(k,min(1.6,v))};
+const sfx=(k,v=1)=>{if(mute||talk||paint||!ac||!snd||ac.state!='running'||!REC[k])return;if(k=='ouch'&&window.VOICE){grunt('head',1,min(.85,.55+.3*v));return}const own={laugh:'giggle',huff:'giggle'}[k];if(own&&window.VOICE){if(!spk)chatter(own,2.5,min(.85,.55+.3*v));return}voiceOf(k,min(1.6,v))};
 
 /* ---------- choreography ---------- */
 const G=9.8,BR=.112,HOLD=.35;
@@ -566,7 +566,9 @@ function chatter(m,gap,vol=.8){const i=takeOf(m),x=m+i,me=spk={st:'say',on:0,t:T
   lineBuf(m,i).then(q=>{if(spk!=me)return;const n=me.n=ac.createBufferSource(),g=me.g=ac.createGain();n.buffer=q.b;n.playbackRate.value=.97+random()*.06;g.gain.value=vol;n.connect(g);g.connect(bus());g.connect(airOf());me.e=q.e;me.len=q.b.duration;me.on=1;me.t=T;me.c=ac.currentTime+max(0,.34-(T-grT));n.onended=()=>{if(spk==me)spk=null;quipAt=max(quipAt,T+gap)};n.start(me.c)}).catch(()=>{delete LB[x];if(spk==me)spk=null});return 1}
 // one grunt per poke, always, different for every part of him, a touch higher the more you pester him
 let grN=null,grT=-9;function grunt(k,n=1,vol=.8){if(!canSay()||T-grT<.10)return;const m='g_'+(k=='foot'?'leg':k);if(!window.VOICE[m])return;grT=T;if(spk&&spk.on)hush();lineBuf(m,takeOf(m)).then(q=>{if(grN)try{grN.g.gain.setTargetAtTime(0,ac.currentTime,.012)}catch{}const s=ac.createBufferSource(),g=ac.createGain();s.buffer=q.b;s.playbackRate.value=(.96+random()*.08)*(1+.035*min(6,n-1));g.gain.value=vol;s.connect(g);g.connect(bus());g.connect(airOf());grN={g};s.start()}).catch(()=>{})}
-function quip(k,p=1,gap=8){if(!canSay()||sheet&&k!='decor'||wsh&&wsh.st=='scrub'||spk||T<quipAt||T<voiceAt-.5||random()>p||act&&act.k=='dance')return 0;if(!LINES[k])return 0;let b=bags['w'+k];if(!b||!b.length){b=bags['w'+k]=LINES[k].slice().sort(()=>random()-.5);if(b.length>1&&b[b.length-1]==bags['v'+k])b.unshift(b.pop())}const x=bags['v'+k]=b.pop();
+// no made-up talk and no captions: he grunts, laughs and shouts, and only speaks once a real voice has recorded his lines
+const WORDS=0;
+function quip(k,p=1,gap=8){if(!WORDS)return 0;if(!canSay()||sheet&&k!='decor'||wsh&&wsh.st=='scrub'||spk||T<quipAt||T<voiceAt-.5||random()>p||act&&act.k=='dance')return 0;if(!LINES[k])return 0;let b=bags['w'+k];if(!b||!b.length){b=bags['w'+k]=LINES[k].slice().sort(()=>random()-.5);if(b.length>1&&b[b.length-1]==bags['v'+k])b.unshift(b.pop())}const x=bags['v'+k]=b.pop();
   chatter(MOOD[k]||'chat',gap);const w=1.3+x.length*.055;bub={x,e:T+w};$('msg').style.opacity=0;quipAt=T+gap+w;$('bub').firstChild.textContent=x;$('bub').classList.add('on');if(x.length>38)bub.more=T+1.5;return 1}
 // the bubble floats over his head and never covers his face, the buttons or the edge of the screen
 let bub=null,bubN=0,bubC=0;function bubTick(){const e=$('bub');if(!bub){bubN=0;return}if(T>bub.e||!snd||paint||talk||sheet&&tab&&!home||wsh&&wsh.st=='scrub'){bub=null;e.classList.remove('on');return}
@@ -1158,7 +1160,7 @@ function twTick(dt){const w=tw;if(!w)return;lastTouch=max(lastTouch,T-1.2);const
   if(!free){w.a=wrapA(w.a)*exp(-dt*12);w.v=0;if(abs(w.a)<.01)tw=null;return}
   const a0=w.a;if(w.on){w.a+=(w.g-w.a)*(1-exp(-dt*20));w.v+=((w.a-a0)/dt-w.v)*(1-exp(-dt*18))}
   else{if(w.end==null){w.v*=exp(-dt*1.15);w.a+=w.v*dt;if(abs(w.v)<4.2){const f=w.a/(2*PI),r=f-Math.round(f);w.end=2*PI*(abs(w.v)<1.2||r*w.v<0?Math.round(f):w.v>0?Math.ceil(f):Math.floor(f))}}
-    else{w.v+=((w.end-w.a)*22-w.v*8.6)*dt;w.a+=w.v*dt;if(abs(w.end-w.a)<.012&&abs(w.v)<.05){const t=w.n;tw=null;idleQ=T+1.5;if(t>3.7*2*PI)begin('fall');else if(t>1.7*2*PI){rct={k:'dizzy',s:w.a<0?-1:1,t:T,n:1,d:2.1};idleQ=T+3.4;if(canSay()&&!spk)chatter('dizzy',3)}return}}}
+    else{w.v+=((w.end-w.a)*22-w.v*8.6)*dt;w.a+=w.v*dt;if(abs(w.end-w.a)<.012&&abs(w.v)<.05){const t=w.n;tw=null;idleQ=T+1.5;if(t>3.7*2*PI)begin('fall');else if(t>1.7*2*PI){rct={k:'dizzy',s:w.a<0?-1:1,t:T,n:1,d:2.1};idleQ=T+3.4;}return}}}
   w.n+=abs(w.a-a0);if(abs(w.v)>7.5&&T>(w.sp||0)){w.sp=T+2.2;if(canSay()&&!spk)chatter('whee',1)}}
 function twBody(){const w=tw;if(!w)return;spinA+=w.a;const f=wrapA(w.a),sp=ss(3,13,abs(w.v)),lead=clamp(w.v*.055,-.42,.42),on=w.on?1:.5;
   addT('syaw',lead);addT('srol',-clamp(w.v*.012,-.14,.14));addT('py',-.022-.02*sp);
