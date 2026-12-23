@@ -554,7 +554,8 @@ const LINES={
  plant_fern:['I talk to it. It’s a good listener.'],plant_bloom:['Smells like home. Because it is.'],
  bored:['Bet you can’t get twenty passes.','What’s a frog’s favorite drink? Croak-a-cola.','Why are frogs so happy? We eat whatever bugs us.','I’ve named the ball Kevin. Don’t tell the others.','You know what this swamp needs? A snack bar.','Do these shorts make my legs look blue?','I once kept it up for a thousand touches. Nobody saw. Very sad.','What do you call a frog with no legs? It doesn’t matter, he’s not coming.','Old Barnaby hasn’t caught a fish in years. I think he just likes the hat.','Poke the hedgehog. Go on. I dare you.','If you’re bored, I’ve got penalties.','Is it lunchtime? It feels like lunchtime.']};
 let spk=null,quipAt=0,boreAt=30,boreN=0,hiSaid=0;const bags={},LB={};
-{const e=document.createElement('script');e.src='voice.js';e.async=true;document.head.appendChild(e)}
+// he only speaks lines that a real person has recorded. until voice.js exists he sticks to frog sounds, giggles and repeating you
+const REC_READY=0;if(REC_READY){const e=document.createElement('script');e.src='voice.js';e.async=true;document.head.appendChild(e)}
 function hush(){const q=spk;spk=null;if(q&&q.n)try{q.g.gain.setTargetAtTime(0,ac.currentTime,.02);q.n.stop(ac.currentTime+.12)}catch{}}
 // one line: unpacked the first time he says it, with the loudness curve his lips follow
 function lineBuf(x){return LB[x]||(LB[x]=new Promise((ok,no)=>{const b=atob(window.VOICE[x]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const p=ac.decodeAudioData(u.buffer,ok,no);if(p&&p.catch)p.catch(no)}).then(b=>{const d=b.getChannelData(0),h=b.sampleRate*.02|0,e=[];let m=.01;for(let i=0;i+h<=d.length;i+=h){let q=0;for(let k=0;k<h;k+=4)q+=d[i+k]*d[i+k];q=sqrt(q/(h/4));e.push(q);m=max(m,q)}return{b,e:e.map(v=>min(1,v/m*1.15))}}))}
