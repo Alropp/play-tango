@@ -19,6 +19,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#8f9f74;color:#fff;fon
 #crack{z-index:1;opacity:0;pointer-events:none}
 header,nav{z-index:2}
 #best{font-size:15px}
+#ear{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));display:flex;gap:9px;align-items:center;background:#14224fe6;border-radius:20px;padding:9px 16px;font-size:16px;font-weight:700;white-space:nowrap;pointer-events:none}#ear[hidden]{display:none}#ear i{width:11px;height:11px;border-radius:50%;background:#ff5a4d}#ear.say i{background:#ffc83d}
 #msg{position:fixed;z-index:2;left:18px;right:140px;top:calc(116px + env(safe-area-inset-top));text-align:left;font-size:20px;line-height:1.2;font-weight:800;text-shadow:0 2px 12px #12301acc;opacity:0;transition:opacity .3s;pointer-events:none}
 #zz{position:fixed;z-index:1;left:0;top:0;opacity:0;pointer-events:none;font-weight:800;transition:opacity .5s}
 #zz b{position:absolute;font-size:38px;text-shadow:0 2px 8px #12301a99;animation:z 3.7s linear infinite}#zz b+b{animation-delay:-1.2s}#zz b+b+b{animation-delay:-2.4s}
@@ -67,6 +68,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <canvas id="c" aria-label="Tango, an orange and blue frog, juggling a soccer ball"></canvas>
 <header><div id="left"><h1>Tango</h1><div><button id="coins" aria-label="Coins, open the locker"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.500" fill="#b87400"/><circle cx="9" cy="8.300" r="7" fill="#ffe08a"/></svg><span id="cn">0</span></button><button id="daily"><span id="dy">Daily</span></button></div></div><div><div id="n" aria-label="Touches in a row">0</div><div id="best" aria-label="Best passing run"></div><button id="snd" aria-pressed="true">Sound on</button></div></header>
 <div id="msg" role="status"></div><div id="zz" aria-hidden="true"><b>z</b><b>z</b><b>z</b></div>
+<div id="ear" role="status" hidden><i></i><span></span></div>
 <div id="wait">Tango is lacing up…</div>
 <button id="stop">Stop</button>
 <div id="qt" hidden><b id="ql"></b><span id="qs"></span><i><u id="qb"></u></i></div>
@@ -74,7 +76,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section id="color" aria-label="Color with Tango" hidden><div class="sh"><canvas id="bud" width="200" height="200" aria-label="Tango watching"></canvas><h2>Color with Tango</h2><button id="cx">Done</button></div><div id="pics"></div><div id="page"><div id="sheetp"></div></div><p id="cs" role="status"></p><button id="ulk" hidden></button><div id="dock"><div id="inks"></div></div><div id="kitrow"><div id="kit"></div><div id="siz" role="group" aria-label="Tip size"></div></div><div id="tools"><button id="und">Undo</button><button id="inl" aria-pressed="true">Stay in lines</button><button id="hlp">Tango, help</button><button id="zin">Zoom</button><button id="clr">Start over</button></div></section>
 <section id="sheet" aria-labelledby="st" hidden><div class="sh"><h2 id="st"></h2><button id="x">Close</button></div><div id="sb"></div></section>
 <nav aria-label="Things Tango can do">
-<button id="quick">Quick play</button><button id="paint">Color with me</button><button id="play">Take a break</button><button id="locker">Locker</button><button id="jug" data-a="jug">Juggle with me</button><button id="dodge" data-a="dodge">Rondo</button><button id="pass" data-a="pass">Pass with me</button><button id="goal" data-a="goal">Penalty shootout</button><button id="five" data-a="five">High five</button><button id="leap" data-a="leap">Victory leap</button><button id="rain" data-a="rain">Rainbow flick</button><button id="step" data-a="step">Stepovers</button><button id="roul" data-a="roul">Roulette</button><button id="neck" data-a="neck">Neck stall</button><button id="toe" data-a="toe">Toe taps</button><button id="flip" data-a="flip">Backflip</button><button id="fly" data-a="fly">Fly snack</button><button id="around" data-a="around">Around the world</button><button id="stall" data-a="stall">Head stall</button><button id="mad" data-a="mad">Make him mad</button><button id="spin" data-a="spin">Spin</button><button id="dance" data-a="dance">Dance</button><button id="ribbit" data-a="ribbit">Ribbit</button><button id="nap" data-a="nap">Nap</button><button id="moon" aria-pressed="false">Night</button>
+<button id="quick">Quick play</button><button id="talk" aria-pressed="false">Talk to me</button><button id="paint">Color with me</button><button id="play">Take a break</button><button id="locker">Locker</button><button id="jug" data-a="jug">Juggle with me</button><button id="dodge" data-a="dodge">Rondo</button><button id="pass" data-a="pass">Pass with me</button><button id="goal" data-a="goal">Penalty shootout</button><button id="five" data-a="five">High five</button><button id="leap" data-a="leap">Victory leap</button><button id="rain" data-a="rain">Rainbow flick</button><button id="step" data-a="step">Stepovers</button><button id="roul" data-a="roul">Roulette</button><button id="neck" data-a="neck">Neck stall</button><button id="toe" data-a="toe">Toe taps</button><button id="flip" data-a="flip">Backflip</button><button id="fly" data-a="fly">Fly snack</button><button id="around" data-a="around">Around the world</button><button id="stall" data-a="stall">Head stall</button><button id="mad" data-a="mad">Make him mad</button><button id="spin" data-a="spin">Spin</button><button id="dance" data-a="dance">Dance</button><button id="ribbit" data-a="ribbit">Ribbit</button><button id="nap" data-a="nap">Nap</button><button id="moon" aria-pressed="false">Night</button>
 </nav>
 <script>
 {
@@ -414,7 +416,7 @@ function airOf(){if(air1&&air1.context===ac)return air1;const n=ac.sampleRate*1.
 let warm=0;const warmUp=()=>{if(warm)return;warm=1;const q=Object.keys(REC),go=()=>{const k=q.shift();if(!k||!ac)return;try{bake(k)}catch{}setTimeout(go,30)};setTimeout(go,60)};
 function voiceOf(k,v){const L=bake(k),s=ac.createBufferSource(),g=ac.createGain();s.buffer=L[random()*L.length|0];s.playbackRate.value=k=='suu'?1:1+noiz()*.055;g.gain.value=VOL[k]*v;s.connect(g);g.connect(ac.destination);g.connect(airOf());s.start(ac.currentTime+.004)}
 let mute=0;for(const e of['pointerdown','pointermove','pointerup'])addEventListener(e,q=>{if(q.target===cv||q.target===$('crack')){mute=1;setTimeout(()=>mute=0,0)}},true);
-const sfx=(k,v=1)=>{if(mute||paint||!ac||!snd||ac.state!='running'||!REC[k])return;voiceOf(k,min(1.6,v))};
+const sfx=(k,v=1)=>{if(mute||talk||paint||!ac||!snd||ac.state!='running'||!REC[k])return;voiceOf(k,min(1.6,v))};
 
 /* ---------- choreography ---------- */
 const G=9.8,BR=.112,HOLD=.35;
@@ -449,6 +451,39 @@ function contact(e){ball=e.b.slice();last=e;const t=e.t;
   const r=random(),o=e.s?-e.s:random()<.5?1:-1;
   if(want&&!foot)launch('foot',o,t);
   else if(r<.58)launch('foot',random()<.8?o:-o,t);else if(r<.80)launch('knee',random()<.7?o:-o,t);else if(r<.92)launch('head',0,t);else launch('chest',0,t)}
+/* ---------- talk to him: he listens while the button is on, says it back in his own voice, and forgets it ---------- */
+let talk=null,talkN=0;
+// stretch in time without changing pitch (overlap-add with best match), so a faster replay is higher but not rushed
+function stretch(x,sr,k){const W=Math.round(sr*.034)&~1,H=W>>1,S0=Math.round(sr*.009),n=Math.floor(x.length*k),y=new Float32Array(n+W),win=new Float32Array(W);for(let i=0;i<W;i++)win[i]=.5-.5*cos(2*PI*i/W);
+  let prev=0;for(let o=0;o<n;o+=H){let a=Math.round(o/k),best=a;if(o){const want=prev+H;let bs=-1e9;for(let d=-S0;d<=S0;d+=3){const q=a+d;if(q<0||q+H>=x.length||want+H>=x.length)continue;let c=0,e=1e-6;for(let i=0;i<H;i+=6){c+=x[q+i]*x[want+i];e+=x[q+i]*x[q+i]}c/=sqrt(e);if(c>bs){bs=c;best=q}}}
+    for(let i=0;i<W&&best+i<x.length;i++)if(best+i>=0)y[o+i]+=x[best+i]*(o?win[i]:i<H?1:win[i]);prev=best}return y.subarray(0,n)}
+function frogVoice(x,sr){let lp=0,pk=0;const h=new Float32Array(x.length),a=exp(-2*PI*110/sr);for(let i=0;i<x.length;i++){lp=lp*a+x[i]*(1-a);h[i]=x[i]-lp;pk=max(pk,abs(h[i]))}const y=stretch(h,sr,1.32),g=.92/max(.02,pk),f=min(sr/100|0,y.length>>1);for(let i=0;i<y.length;i++){let v=y[i]*g;v*=1+.13*sin(2*PI*31*i/sr);y[i]=Math.tanh(v*1.25)*.86;if(i<f)y[i]*=i/f;if(y.length-i<f)y[i]*=(y.length-i)/f}return y}
+const VR=1.46;
+function earUI(){const t=talk,e=$('ear');e.hidden=!t;$('talk').textContent=t?'Stop listening':'Talk to me';$('talk').classList.toggle('on',!!t);$('talk').setAttribute('aria-pressed',!!t);if(t){e.className=t.st=='say'?'say':'';e.lastChild.textContent={ask:'Waiting for the microphone',listen:'Listening. Say something',hear:'I hear you',say:'My turn'}[t.st]}}
+function talkSet(st){if(talk&&talk.st!=st){talk.st=st;talk.t=T;earUI()}}
+function talkOff(){const t=talk;if(!t)return;talk=null;try{t.src?.stop()}catch{}try{t.node?.disconnect();t.mic?.disconnect()}catch{}t.stream?.getTracks().forEach(q=>q.stop());t.buf=null;try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch{}userRest=t.rest;idleQ=T+1.5;lastTouch=T;earUI()}
+async function talkOn(){wake();if(game||paint||qp)return;if(act&&act.k=='nap')wakeUp();else if(act&&act.k=='leap')homeRun();else if(act&&mode=='rest'&&act.k!='mad'){act=null}want=mode=='rest'?null:'rest';stopTune();sheet=null;drawSheet();$('qc').hidden=true;
+  const t=talk={st:'ask',t:T,rest:userRest,buf:[],pre:[],nf:.006,env:null};userRest=true;ui();earUI();
+  const fail=m=>{if(talk==t){talkOff();say(m,6500)}};
+  if(!navigator.mediaDevices?.getUserMedia){fail('He can’t use a microphone here');return}
+  try{try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch{}t.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}})}
+  catch(e){const inApp=/claude/.test(location.hostname+document.referrer);fail(e&&e.name=='NotFoundError'?'No microphone found':inApp?'He can’t hear you inside Claude. Talk to him on his own web page':'He needs the microphone for this. You can allow it in your settings');return}
+  if(talk!=t){t.stream.getTracks().forEach(q=>q.stop());return}
+  if(ac.state!='running')try{await ac.resume()}catch{}
+  if(talk!=t)return;t.stream.getTracks()[0].onended=()=>{if(talk==t)talkOff()};t.mic=ac.createMediaStreamSource(t.stream);t.node=ac.createScriptProcessor(2048,1,1);const z=ac.createGain();z.gain.value=0;t.mic.connect(t.node);t.node.connect(z);z.connect(ac.destination);t.quiet=0;t.n=0;t.skip=8;t.real=performance.now();
+  t.node.onaudioprocess=e=>{if(talk!=t||t.st=='say')return;const x=new Float32Array(e.inputBuffer.getChannelData(0));let q=0;for(let i=0;i<x.length;i+=2)q+=x[i]*x[i];const r=sqrt(q/(x.length/2)),d=x.length/ac.sampleRate;if(t.skip>0){t.skip--;t.nf=max(.002,min(.03,r));return}t.lv=r;
+    if(t.st=='listen'){if(r>max(.011,t.nf*3.2)){t.hot=(t.hot||0)+1;t.pre.push(x);if(t.hot>1){t.buf=t.pre.slice(-8);t.n=t.buf.length*d;t.quiet=0;t.loud=t.hot*d;t.hot=0;talkSet('hear')}}else{t.hot=0;t.nf=mix(t.nf,r,.06);t.pre.push(x);if(t.pre.length>8)t.pre.shift();if(performance.now()-t.real>60000)talkOff()}}
+    else if(t.st=='hear'){t.buf.push(x);t.n+=d;if(r<max(.009,t.nf*2.2))t.quiet+=d;else{t.quiet=0;t.loud+=d}if(t.quiet>.62||t.n>11)talkSay(t)}};
+  talkSet('listen')}
+function talkSay(t){const cut=Math.floor(max(0,t.quiet-.16)*ac.sampleRate),N=t.buf.reduce((a,b)=>a+b.length,0)-cut,x=new Float32Array(max(0,N));let o=0;for(const b of t.buf){for(let i=0;i<b.length&&o<N;i++)x[o++]=b[i]}t.buf=[];t.pre=[];t.real=performance.now();if(t.loud<.12){t.skip=2;talkSet('listen');return}
+  const y=frogVoice(x,ac.sampleRate),b=ac.createBuffer(1,y.length,ac.sampleRate);b.copyToChannel(y,0);const hop=ac.sampleRate*VR/60,env=[];for(let i=0;i<y.length;i+=hop){let q=0,c=0;for(let j=i|0;j<min(y.length,i+hop);j+=4){q+=y[j]*y[j];c++}env.push(sqrt(q/max(1,c)))}const m=max(.05,...env);t.env=env.map(v=>min(1,v/m*1.25));
+  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=VR;g.gain.value=snd?1:0;s.connect(g);g.connect(ac.destination);t.src=s;t.at=ac.currentTime+.10;s.start(t.at);t.k=talkN++%4;talkSet('say');s.onended=()=>{t.env=null;t.src=null;if(talk==t){t.skip=7;t.nf=.006;t.real=performance.now();talkSet('listen')}}}
+// hand to the ear while you speak, then he says it with his whole body
+function talkBody(){const k=talk;if(!k||k.st=='ask')return;lastTouch=T;const x=T-k.t,f=ss(0,.2,x);if(mode!='rest'||act){if(k.st=='say')mouthTalk(k);return}
+  if(k.st=='say'){const v=mouthTalk(k),b=sin(T*5.1),b2=sin(T*3.3+1);addT('py',.012*v-.01);addT('spit',.05+.05*v);addT('syaw',.10*b2);addT('srol',.05*b);for(const s of[1,-1]){if(k.k==0)hand(s,.40+.05*b*s,.02+.16*v+.05*b2,.22,{c:.05,p:.3,r:.4*b,e:[1,-.5,-.4]});else if(k.k==1)s>0?hand(1,.33,.34+.10*v,.16,{c:.5,r:.3*b,e:[1,-.5,-.2]}):hand(-1,.20,-.18,.05,{c:1,e:[1.2,.1,-.5]});else if(k.k==2)hand(s,.20,-.17,.05,{c:1,e:[1.2,.1,-.5]});else hand(s,.42,.20+.12*v*(s>0?1:.4),.10,{c:0,r:.5*b,e:[1,-.5,-.2]})}set('hrol',.10*b2);set('hpit',-.10*v);set('smile',.9)}
+  else{const h=k.st=='hear'?1:0;hand(1,.27,.36,.10,{c:.45,p:.2,e:[1,-.5,-.25]});hand(-1,.20,-.18,.05,{c:1,e:[1.2,.1,-.5]});addT('spit',(.13+.06*h)*f);addT('srol',-.10*f);addT('syaw',-.16*f);set('hrol',-.12*f);set('hyaw',-.22*f);set('hpit',.05+(h?.07*sin(T*6.5):0));set('smile',h?.75:.95);set('open',h?.08:0)}lw=0;gazeP=camE}
+function mouthTalk(k){if(!k.env)return 0;const i=(ac.currentTime-k.at)*60,v=i<0?0:k.env[min(k.env.length-1,i|0)]||0;set('open',min(1,.10+1.05*v));set('sac',.10+.30*v);S.open.x=mix(S.open.x,S.open.g,.45);return v}
+$('talk').onclick=()=>talk?talkOff():talkOn();addEventListener('visibilitychange',()=>document.hidden&&talkOff());addEventListener('pagehide',talkOff);
 const say=(h,ms)=>{$('msg').textContent=h;$('msg').style.opacity=1;clearTimeout(say.t);if(ms)say.t=setTimeout(()=>$('msg').style.opacity=0,ms)};
 const GM=['pass','goal','jug','dodge','rondo'];
 function play(k){if(k=='rondo'){startRondo();return}if(k=='dodge'){startDodge();return} // needs him standing with the ball at his feet
@@ -507,7 +542,7 @@ const DUR={step:4.3,toe:3.9,roul:3.2,rain:1.32,balloon:5.6,catch:7,sneeze:2.4,wa
 let rct=null,voiceAt=0;const voice=(k,v=1)=>{if(T<voiceAt)return;voiceAt=T+1.3;const m=mute;mute=0;sfx(k,v);mute=m};
 function begin(k){act={k,t:T,d:DUR[k]};if(k=='mad'){mode='shot';fl=null;next={type:'shot',s:-1,t:T+TC,b:ball.slice()};last=null;bw=[0,0,0];sfx('growl')}if(k=='ribbit'){sfx('ribbit')}if(k=='laugh')sfx('laugh');if(k=='dance')party();if(k=='yawn')setTimeout(sfx,700,'yawn')}
 function start(){kpt=null;mode='juggle';act=null;count=0;$('n').textContent=0;next={type:'pick',s:-1,t:T+.55,b:ball.slice()};fl=null;ui()}
-function ask(k){kpt=null;wake();if(qp){cancelQ()}$('qc').hidden=true;lastTouch=T;asked=k;
+function ask(k){kpt=null;wake();talkOff();if(qp){cancelQ()}$('qc').hidden=true;lastTouch=T;asked=k;
   if(act&&act.k=='nap'){wakeUp();want=k;return}
   if(act&&act.k=='leap'&&T-act.t>.3){homeRun();want=k;return}
   if(game){if(k!='fly'){stopGame(k)}return}if(crit&&crit.k!='fly')crit.go=1;if(k=='fly'){spawn('fly');crit.quick=1;return}if(mode=='shot')return;
@@ -623,7 +658,7 @@ function targets(){
       if(m>.32&&out)air=ss(.16,.34,x)*(1-ss(.92,1.05,x))*ss(.25,.6,m);root[0]+=q*mix(.55,.70,far)*w;if(air>.1)root[2]=.42*far*(1-low*.55)*sin(PI*clamp((x-.16)/.86,0,1));addT('prol',-Math.sign(q)*far*(.80+.40*low)*w*(out?1:.3));addT('py',(-.34*low*far+.10*(1-low)-(m<.35?.35*low:0))*w*(out?1:.2));set('wide',.4*(1-w));
       if(!out&&x<1.9)step=[.09*max(0,sin(x*15)),.09*max(0,-sin(x*15)),0,0];
       const loc=mv(tr(B0[1][CHE]),sub(d.save&&x>.1&&t<next.t+.0&&next.type=='goal'?ball:[d.x*d.k,d.y,-.42],B0[0][CHE]));if(w>.2)for(const s of[1,-1])hand(s,s*loc[0]+.07,loc[1],max(.08,loc[2]-.12),{c:-.05,e:[1,-.4,-.5]});set('open',.5*w)}}
-  reactBody();rondoBody();
+  talkBody();reactBody();rondoBody();
   // fingers: petting, tickling and small flinches sit on top of everything else
   pet+=((T<petT?1:0)-pet)*.09;tkl+=((T<tklT?1:0)-tkl)*.12;
   if(pet>.02){set('smile',mix(S.smile.g,1.25,pet));set('low',pet*.9);lidX=max(lidX,pet*.92);addT('hrol',-.0);set('hrol',clamp((finger?finger[0]:0)-headPos[0],-.3,.3)*-1.1*pet+.05*sin(T*3)*pet);addT('srol',.03*sin(T*3)*pet);if(!jg)set('sac',pet*(.16+.12*sin(T*24)))}
@@ -913,7 +948,7 @@ $('ulk').onclick=()=>{const c=PCOST[pic];if(!locked(pic)||sv.coins<c)return;sv.c
 $('und').onclick=()=>{if(helper||st)return;const h=undo.pop();if(h){X2(ink).putImageData(h[2],h[0],h[1]);judge()}};$('zin').onclick=()=>{view=view.z>2.9?{z:1,x:0,y:0}:{...view,z:view.z<1.9?2:3};place()};$('hlp').onclick=lend;
 $('inl').onclick=()=>{inLines=!inLines;$('inl').setAttribute('aria-pressed',inLines);$('inl').textContent=inLines?'Stay in lines':'Freehand'};
 let sure=0;$('clr').onclick=()=>{if(!sure){sure=1;$('clr').textContent='Tap again to erase';setTimeout(()=>{sure=0;$('clr').textContent='Start over'},2500);return}sure=0;$('clr').textContent='Start over';helper=null;st=null;X2(live).clearRect(0,0,CW,CH);const x=X2(ink);undo=[[0,0,x.getImageData(0,0,CW,CH)]];x.fillStyle='#fff';x.fillRect(0,0,CW,CH);judge()};
-$('paint').onclick=()=>{cancelQ();$('qc').hidden=true;today();if(game)stopGame();sheet=null;drawSheet();orbT=pit=0;paint={rest:userRest};ac?.suspend();userRest=true;if(mode=='juggle')want='rest';if(act&&act.k=='nap')wakeUp();$('color').hidden=false;trayUI();drawPage()};
+$('paint').onclick=()=>{talkOff();cancelQ();$('qc').hidden=true;today();if(game)stopGame();sheet=null;drawSheet();orbT=pit=0;paint={rest:userRest};ac?.suspend();userRest=true;if(mode=='juggle')want='rest';if(act&&act.k=='nap')wakeUp();$('color').hidden=false;trayUI();drawPage()};
 $('cx').onclick=()=>{if(st)lift();helper=null;keep();userRest=paint.rest;paint=null;finger=null;$('color').hidden=true;save();ac?.resume();ui()};addEventListener('resize',()=>paint&&fit());
 $('moon').onclick=()=>{nightOn=!nightOn;$('moon').setAttribute('aria-pressed',nightOn);$('moon').textContent=nightOn?'Daytime':'Night'};if(nightOn)$('moon').textContent='Daytime';
 function buddy(){ // a live close-up of him, watching you work
@@ -1521,15 +1556,15 @@ addEventListener('pointerup',e=>{if(dn&&dn.dg){const d=dn;dn=null;finger=null;if
 addEventListener('pointerup',e=>{const r=dnR;dnR=null;if(r&&game&&game.k=='rondo'){const x=e.clientX-r[0],y=e.clientY-r[1];if(hypot(x,y)>24){const i=pickFrog(x,y,1);if(i>=0)rondoGo(i)}}});
 addEventListener('pointercancel',()=>{dn=dnR=null;finger=null});
 document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>ask(b.dataset.a));
-$('play').onclick=()=>{wake();cancelQ();$('qc').hidden=true;if(game){stopGame();return}if(act&&act.k=='nap'){wakeUp();return}if(act&&act.k=='leap'){homeRun();return}userRest=!userRest;if(userRest){if(mode!='rest')want='rest'}else if(mode=='rest'){want=null;start()}else if(want=='rest')want=null;ui()};
-$('coins').onclick=$('locker').onclick=()=>openSheet('locker');$('daily').onclick=()=>openSheet('daily');$('x').onclick=()=>{sheet=pick=null;drawSheet()};today();hud();
-$('stop').onclick=()=>{cancelQ();if(game)stopGame();else ui()};$('quick').onclick=()=>quick();$('qo').onclick=()=>quick();$('qx').onclick=()=>$('qc').hidden=true;
+$('play').onclick=()=>{if(talk)talkOff();wake();cancelQ();$('qc').hidden=true;if(game){stopGame();return}if(act&&act.k=='nap'){wakeUp();return}if(act&&act.k=='leap'){homeRun();return}userRest=!userRest;if(userRest){if(mode!='rest')want='rest'}else if(mode=='rest'){want=null;start()}else if(want=='rest')want=null;ui()};
+$('coins').onclick=$('locker').onclick=()=>{talkOff();openSheet('locker')};$('daily').onclick=()=>{talkOff();openSheet('daily')};$('x').onclick=()=>{sheet=pick=null;drawSheet()};today();hud();
+$('stop').onclick=()=>{cancelQ();if(game)stopGame();else ui()};$('quick').onclick=()=>{talkOff();quick()};$('qo').onclick=()=>quick();$('qx').onclick=()=>$('qc').hidden=true;
 $('snd').onclick=()=>{wake();snd=!snd;$('snd').textContent=snd?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',snd)};
 
 /* ---------- run ---------- */
 idleQ=1.2;tick(.001);$('wait').remove();
 let lt=0,run=!location.hash.startsWith('#test');
-window.tango={set critAt(v){critAt=v},tick,draw,ask,get st(){return{T,mode,act,want,ball,next,last,headTop,feet,B0,count,anger,crit,tongue,game,fl,camE,buds}},RP,rondoGo,life2:{get fish(){return fish},set fishAt(v){fishAt=v},get walk(){return walk},set bonkAt(v){bonkAt=v},set heronAt(v){heronAt=v},get tune(){return tune},REC,fit1,async render(){const o=ac,f=new OfflineAudioContext(1,44100*15.8,44100);ac=f;party();const b=await f.startRendering();ac=o;tune=null;return b.getChannelData(0)},get heron(){return heron},get padC(){return padC},fluster,beast,BDEF,get zoo(){return zoo},aimOf,LEG,get keep(){return kpt},bonk,get man(){return man},set manAt(v){manAt=v},manGo},dodgeTo,get jumpH(){return jumpH},lane,boost,kickUp,shootAt,goalPt,get gw(){return gw},ask,play,S,sv,TASKS,ITEMS,task,earn,quick,rainOn(){rainEnd=T+16},begin2:begin,get qp(){return qp},locked,PICS,buddy,helpTick,lend,cover,setTool(t,h,z){tool=t;hue=h;sizeArt=z;trayUI()},ac(){return ac&&ac.state},rub(){return undo.length},get helper(){return helper},set night(v){nightOn=v;night=v?1:0},openSheet,today,hud,clo,get bx(){return bx},get fb(){return fb},part,spawn,begin,scr,poke,size,set orb(v){orb=orbT=v},verts:body.P.length/3};
+window.tango={set critAt(v){critAt=v},tick,draw,ask,get st(){return{T,mode,act,want,ball,next,last,headTop,feet,B0,count,anger,crit,tongue,game,fl,camE,buds}},RP,rondoGo,life2:{get fish(){return fish},set fishAt(v){fishAt=v},get walk(){return walk},set bonkAt(v){bonkAt=v},set heronAt(v){heronAt=v},get tune(){return tune},REC,fit1,async render(){const o=ac,f=new OfflineAudioContext(1,44100*15.8,44100);ac=f;party();const b=await f.startRendering();ac=o;tune=null;return b.getChannelData(0)},get heron(){return heron},get padC(){return padC},fluster,beast,BDEF,get zoo(){return zoo},aimOf,LEG,get talk(){return talk},frogVoice,stretch,VR,get keep(){return kpt},bonk,get man(){return man},set manAt(v){manAt=v},manGo},dodgeTo,get jumpH(){return jumpH},lane,boost,kickUp,shootAt,goalPt,get gw(){return gw},ask,play,S,sv,TASKS,ITEMS,task,earn,quick,rainOn(){rainEnd=T+16},begin2:begin,get qp(){return qp},locked,PICS,buddy,helpTick,lend,cover,setTool(t,h,z){tool=t;hue=h;sizeArt=z;trayUI()},ac(){return ac&&ac.state},rub(){return undo.length},get helper(){return helper},set night(v){nightOn=v;night=v?1:0},openSheet,today,hud,clo,get bx(){return bx},get fb(){return fb},part,spawn,begin,scr,poke,size,set orb(v){orb=orbT=v},verts:body.P.length/3};
 const loop=t=>{const dt=clamp((t-lt)/1000,0,.05);lt=t;if(dt>0){tick(dt);if(!paint)draw(dt);else if((budAt=(budAt+1)%2)==0){draw(dt*2);buddy()}if(paint&&helper)helpTick()}requestAnimationFrame(loop)};
 if(run)requestAnimationFrame(loop);
 }
