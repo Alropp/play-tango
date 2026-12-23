@@ -430,7 +430,7 @@ function airOf(){if(air1&&air1.context===ac)return air1;const n=ac.sampleRate*1.
 let warm=0;const warmUp=()=>{if(warm)return;warm=1;const q=Object.keys(REC),go=()=>{const k=q.shift();if(!k||!ac)return;try{bake(k)}catch{}setTimeout(go,30)};setTimeout(go,60)};
 function voiceOf(k,v){const L=bake(k),s=ac.createBufferSource(),g=ac.createGain();s.buffer=L[random()*L.length|0];s.playbackRate.value=k=='suu'?1:1+noiz()*.055;g.gain.value=VOL[k]*v;s.connect(g);g.connect(bus());g.connect(airOf());s.start(ac.currentTime+.004)}
 let mute=0;for(const e of['pointerdown','pointermove','pointerup'])addEventListener(e,q=>{if(q.target===cv||q.target===$('crack')){mute=1;setTimeout(()=>mute=0,0)}},true);
-const sfx=(k,v=1)=>{if(mute||talk||paint||!ac||!snd||ac.state!='running'||!REC[k])return;voiceOf(k,min(1.6,v))};
+const sfx=(k,v=1)=>{if(mute||talk||paint||!ac||!snd||ac.state!='running'||!REC[k])return;const own={laugh:'giggle',ouch:'poke',huff:'giggle'}[k];if(own&&window.VOICE){if(!spk)chatter(own,2.5,min(.85,.55+.3*v));return}voiceOf(k,min(1.6,v))};
 
 /* ---------- choreography ---------- */
 const G=9.8,BR=.112,HOLD=.35;
@@ -515,54 +515,18 @@ function talkBody(){if(spk&&spk.on&&!talk&&mode=='rest'&&!act&&!rct&&!game){sayP
   if(k.st=='say')sayPose(mouthTalk(k),k.k);else{const h=k.st=='hear'?1:0;hand(1,.27,.36,.10,{c:.45,p:.2,e:[1,-.5,-.25]});hand(-1,.20,-.18,.05,{c:1,e:[1.2,.1,-.5]});addT('spit',(.13+.06*h)*f);addT('srol',-.10*f);addT('syaw',-.16*f);set('hrol',-.12*f);set('hyaw',-.22*f);set('hpit',.05+(h?.07*sin(T*6.5):0));set('smile',h?.75:.95);set('open',h?.08:0)}lw=0;gazeP=camE}
 function sayPose(v,kk){const b=sin(T*5.1),b2=sin(T*3.3+1);addT('py',.012*v-.01);addT('spit',.05+.05*v);addT('syaw',.10*b2);addT('srol',.05*b);for(const s of[1,-1]){if(kk==0)hand(s,.40+.05*b*s,.02+.16*v+.05*b2,.22,{c:.05,p:.3,r:.4*b,e:[1,-.5,-.4]});else if(kk==1)s>0?hand(1,.33,.34+.10*v,.16,{c:.5,r:.3*b,e:[1,-.5,-.2]}):hand(-1,.20,-.18,.05,{c:1,e:[1.2,.1,-.5]});else if(kk==2)hand(s,.20,-.17,.05,{c:1,e:[1.2,.1,-.5]});else hand(s,.42,.20+.12*v*(s>0?1:.4),.10,{c:0,r:.5*b,e:[1,-.5,-.2]})}set('hrol',.10*b2);set('hpit',-.10*v);set('smile',.9)}
 function mouthTalk(k){if(!k.env)return 0;const i=(ac.currentTime-k.at)*60,v=i<0?0:k.env[min(k.env.length-1,i|0)]||0;set('open',min(1,.10+1.05*v));set('sac',.10+.30*v);S.open.x=mix(S.open.x,S.open.g,.45);return v}
-/* ---------- his own lines, all recorded in his own cartoon frog voice (voice.js, made by dev/mkvoice.py). change a line here and it must be made again there ---------- */
-const LINES={
- hi:['Oh good, you’re here. I was talking to the ball again.','There you are! The turtle was about to challenge me.','Hey! Did you bring snacks?','Finally! I’ve been standing here looking handsome for nobody.'],
- morn:['Morning! I’ve had nine flies and I feel amazing.','You’re up early. The mosquitoes say hi.'],
- night:['It’s late! Even the crickets are yawning.','Can’t sleep either, huh? Let’s kick something.'],
- belly:['Hey! I just ate!','Careful. There’s a dragonfly still settling in there.','Those are abs. Mostly.','Stop! That’s my giggle button!'],
- head:['Knock knock. Nobody’s home.','Hey, I was using that!','That’s where I keep my ideas. Both of them.'],
- eye:['Ow! I only have two of those!','That was my good eye!','I saw that coming, and I still didn’t move.'],
- arm:['Easy! That’s my waving arm.','Do I poke you at work?','That one’s for hugging, not poking.'],
- chest:['Hey! No pushing in the swamp!','You could just say hello.'],
- hips:['Excuse me!','Woah! Buy me a cricket first.'],
- leg:['It just does that!','Good reflexes, right?'],
- fall:['Who turned out the lights?','I meant to sit down.','Are those stars, or fireflies?','Tell the ball I love it.'],
- mad:['That’s it! Duck!','You asked for it!','Say goodbye to your screen!'],
- nap:['Five more minutes.','I was not snoring. That was the turtle.','I dreamed I had knees like yours. Terrifying.','Best lily pad in the swamp. Two stars for the wet socks.'],
- goal:['Okay, okay. That one was pretty.','I let you have that.','The sun was in my eyes. Both of them.','Do that again and I’m calling the turtle.'],
- save:['Not today!','These hands are sticky for a reason.','Was that a shot, or a pass?','Read you like a lily pad.'],
- wide:['The heron says thanks for the ball.','The net’s over here, champ.','My grandma bends it better, and she’s a tadpole.'],
- win:['Rematch. Right now.','You practiced, didn’t you?'],
- lose:['Undefeated in this swamp!','Don’t cry. Frogs like it damp, but still.'],
- far:['I’m a frog, not a kangaroo!','Was that for me, or for Barnaby?'],
- rec:['New record! Somebody tell the ducks!','We’re getting good at this!'],
- bonk:['Who gave that thing a licence?','That was on purpose. Theirs, I mean.','The swamp needs traffic lights.'],
- ten:['Is that all you’ve got, swamp?','Smoother than a wet log!'],
- critter:['Leave them alone, they pay rent.','You’re going to get me kicked out of this swamp.','Oh, that’s going in the newsletter.'],
- level:['Look at us, moving up in the swamp!','I feel taller. Do I look taller?'],
- wash:['I can see my own spots again!','Ahh. Fresh as a lily.','I smell like a hotel.'],
- beans:['That was the turtle.','I said excuse me. In my head.','Nobody light a match.','The heron did that.'],
- hungry:['My tummy just asked who I am.','I would eat a boot. Barnaby has one.','Feed me and I’ll tell you a secret.'],
- dirty:['Something smells. It’s me. I’m something.','I’ve got mud where frogs shouldn’t have mud.'],
- tired:['My eyelids are doing keepy-uppies.','I could nap on a rock. I have, actually.'],
- home:['Welcome to my hollow. Wipe your feet.','Home sweet tree.','Mind the beetle, he rents the corner.'],
- decor:['Ooh, fancy!','That really pulls the bark together.','The turtle is going to be so jealous.'],
- seat:['It’s a stump. It’s vintage.'],seat_toad:['Don’t lick it. I did. Don’t.'],seat_arm:['That’s my thinking chair. It gets very little use.','I lost a sandwich in there last spring.'],seat_bag:['I sat in it Tuesday. I got out Thursday.'],lamp_lava:['I’ve watched that blob for six hours. Great plot.'],shelf_tank:['We went to school together.','They never blink. I respect that.'],art_me:['Handsome fellow. No idea who painted him. It was me.'],plant_snap:['We have an agreement about the flies.','Don’t put your finger in. Ask me how I know.'],
- shelf_books:['I’ve read them all. They’re mostly about flies.'],shelf_cups:['First place, second place, and most improved.'],
- art_fly:['That’s Gerald. He was delicious.'],art_boot:['Barnaby’s greatest catch.'],
- plant_fern:['I talk to it. It’s a good listener.'],plant_bloom:['Smells like home. Because it is.'],
- bored:['Bet you can’t get twenty passes.','What’s a frog’s favorite drink? Croak-a-cola.','Why are frogs so happy? We eat whatever bugs us.','I’ve named the ball Kevin. Don’t tell the others.','You know what this swamp needs? A snack bar.','Do these shorts make my legs look blue?','I once kept it up for a thousand touches. Nobody saw. Very sad.','What do you call a frog with no legs? It doesn’t matter, he’s not coming.','Old Barnaby hasn’t caught a fish in years. I think he just likes the hat.','Poke the hedgehog. Go on. I dare you.','If you’re bored, I’ve got penalties.','Is it lunchtime? It feels like lunchtime.']};
+/* ---------- his own voice: wordless croaky chatter, a few takes for every mood (voice.js, made by dev/mkchat.py) ---------- */
+const MOOD={hi:'hello',morn:'hello',night:'sleepy',belly:'giggle',head:'poke',eye:'poke',arm:'poke',chest:'poke',hips:'poke',leg:'giggle',fall:'sad',mad:'mad',nap:'sleepy',goal:'sad',save:'proud',wide:'giggle',win:'sad',lose:'happy',far:'wow',rec:'happy',bonk:'mad',ten:'proud',critter:'poke',level:'happy',wash:'happy',beans:'giggle',hungry:'hungry',dirty:'sad',tired:'sleepy',home:'hello',decor:'wow',art_me:'proud',shelf_cups:'proud',plant_snap:'wow',art_fly:'hungry',lamp_lava:'wow'};
 let spk=null,quipAt=0,boreAt=30,boreN=0,hiSaid=0;const bags={},LB={};
-// he only speaks lines that a real person has recorded. until voice.js exists he sticks to frog sounds, giggles and repeating you
-const REC_READY=0;if(REC_READY){const e=document.createElement('script');e.src='voice.js';e.async=true;document.head.appendChild(e)}
+{const e=document.createElement('script');e.src='voice.js';e.async=true;document.head.appendChild(e)}
 function hush(){const q=spk;spk=null;if(q&&q.n)try{q.g.gain.setTargetAtTime(0,ac.currentTime,.02);q.n.stop(ac.currentTime+.12)}catch{}}
 // one line: unpacked the first time he says it, with the loudness curve his lips follow
-function lineBuf(x){return LB[x]||(LB[x]=new Promise((ok,no)=>{const b=atob(window.VOICE[x]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const p=ac.decodeAudioData(u.buffer,ok,no);if(p&&p.catch)p.catch(no)}).then(b=>{const d=b.getChannelData(0),h=b.sampleRate*.02|0,e=[];let m=.01;for(let i=0;i+h<=d.length;i+=h){let q=0;for(let k=0;k<h;k+=4)q+=d[i+k]*d[i+k];q=sqrt(q/(h/4));e.push(q);m=max(m,q)}return{b,e:e.map(v=>min(1,v/m*1.15))}}))}
-function quip(k,p=1,gap=8){if(!window.VOICE||!ac||ac.state!='running'||!snd||talk||paint||sheet||wsh&&wsh.st=='scrub'||spk||document.hidden||T<quipAt||random()>p||act&&act.k=='dance'||!LINES[k])return 0;
-  let b=bags[k];if(!b||!b.length){b=bags[k]=LINES[k].slice();for(let i=b.length-1;i>0;i--){const j=random()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}if(b.length>1&&b[b.length-1]==bags[k+'_'])b.unshift(b.pop())}const x=bags[k+'_']=b.pop();if(!window.VOICE[x])return 0;
-  const me=spk={st:'say',on:0,t:T,k:talkN++%4,x,len:.35+x.length*.066};quipAt=T+gap+me.len;
-  lineBuf(x).then(q=>{if(spk!=me)return;const n=me.n=ac.createBufferSource(),g=me.g=ac.createGain();n.buffer=q.b;n.playbackRate.value=.985+random()*.03;g.gain.value=.72;n.connect(g);g.connect(bus());g.connect(airOf());me.e=q.e;me.len=q.b.duration;me.on=1;me.t=T;me.c=ac.currentTime;n.onended=()=>{if(spk==me)spk=null;quipAt=max(quipAt,T+gap)};n.start()}).catch(()=>{delete LB[x];if(spk==me)spk=null});return 1}
+function lineBuf(m,i){const x=m+i;return LB[x]||(LB[x]=new Promise((ok,no)=>{const b=atob(window.VOICE[m][i]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const p=ac.decodeAudioData(u.buffer,ok,no);if(p&&p.catch)p.catch(no)}).then(b=>{const d=b.getChannelData(0),h=b.sampleRate*.02|0,e=[];let m=.01;for(let i=0;i+h<=d.length;i+=h){let q=0;for(let k=0;k<h;k+=4)q+=d[i+k]*d[i+k];q=sqrt(q/(h/4));e.push(q);m=max(m,q)}return{b,e:e.map(v=>min(1,v/m*1.15))}}))}
+const takeOf=m=>{let b=bags[m];const n=window.VOICE[m].length;if(!b||!b.length){b=bags[m]=[...Array(n).keys()].sort(()=>random()-.5);if(n>1&&b[n-1]==bags[m+'_'])b.unshift(b.pop())}return bags[m+'_']=b.pop()};
+const canSay=()=>window.VOICE&&ac&&ac.state=='running'&&snd&&!talk&&!paint&&!document.hidden;
+function chatter(m,gap,vol=.8){const i=takeOf(m),x=m+i,me=spk={st:'say',on:0,t:T,k:talkN++%4,len:1.3};quipAt=T+gap+1;
+  lineBuf(m,i).then(q=>{if(spk!=me)return;const n=me.n=ac.createBufferSource(),g=me.g=ac.createGain();n.buffer=q.b;n.playbackRate.value=.97+random()*.06;g.gain.value=vol;n.connect(g);g.connect(bus());g.connect(airOf());me.e=q.e;me.len=q.b.duration;me.on=1;me.t=T;me.c=ac.currentTime;n.onended=()=>{if(spk==me)spk=null;quipAt=max(quipAt,T+gap)};n.start()}).catch(()=>{delete LB[x];if(spk==me)spk=null});return 1}
+function quip(k,p=1,gap=8){if(!canSay()||sheet&&k!='decor'||wsh&&wsh.st=='scrub'||spk||T<quipAt||T<voiceAt-.5||random()>p||act&&act.k=='dance')return 0;return chatter(MOOD[k]||'chat',gap)}
 function spkTick(){if(spk&&(!snd||paint||talk||T-spk.t>(spk.on?spk.len+1.5:2.5)))hush();
   if(T-lastTouch<1)boreN=0;if(game||qp||sheet||paint||wsh||act||rct){boreAt=max(boreAt,T+9);return}if(T>boreAt&&T-lastTouch>9&&hiSaid&&boreN<3){boreAt=T+38+random()*35;const n=sv.need;if(quip(n&&n.f<.35&&random()<.6?'hungry':n&&n.c<.4&&random()<.6?'dirty':n&&n.e<.3&&random()<.6?'tired':'bored'))boreN++}}
 // lips follow the recording itself
@@ -1155,13 +1119,13 @@ let jrN=0,jrT=-9,jrV=0;
 function jugReact(k,s,same){if(!k||act||game||mode!='juggle')return;const kk=k=='eyeL'||k=='eyeR'?'eye':k=='shoulder'?'arm':k;if(!['head','eye','chest','belly','hips','arm','leg','foot'].includes(kk))return;
   const foot=kk=='foot'||kk=='leg';rct={k:kk,s:k=='eyeL'?1:k=='eyeR'?-1:s||(random()<.5?1:-1),t:T,n:1,j:1,a:same?(foot?.30:.62):foot?.8:1,d:same?.62:.95};
   blink=max(blink,kk=='head'||kk=='eye'?1:.4);S.srol.v+=(rct.s||1)*(foot?.8:1.5);S.py.v-=.35;if(kk=='head')S.hyaw.v-=rct.s*4;
-  if(!same||!foot){jrN=T-jrT<2.2?jrN+1:1;jrT=T;anger+=foot?.25:.75;if(T>jrV){jrV=T+(foot?6:2.6);if(!quip(kk=='foot'?'leg':kk,foot?.2:.4,10))voice(kk=='belly'?(jrN>2?'laugh':'huff'):kk=='chest'?'hup':'ouch',.65)}
+  if(!same||!foot){jrN=T-jrT<2.2?jrN+1:1;jrT=T;anger+=foot?.25:.75;if(T>jrV){jrV=T+(foot?6:2.6);if(!quip(kk=='foot'?'leg':kk,foot?.25:.45,6))voice(kk=='belly'?(jrN>2?'laugh':'huff'):kk=='chest'?'hup':'ouch',.65)}
     if(anger>=5&&!want){want='mad';ui()}}}
 function pokeReact(k,sd,z){const kk=k=='eyeL'||k=='eyeR'?'eye':k=='shoulder'?'arm':k,s=k=='eyeL'?1:k=='eyeR'?-1:pSide||sd,n=rct&&rct.k==kk&&T-rct.t<1.7?rct.n+1:rct&&T-rct.t<.1?rct.n:1;
   if(act){if(!['wave','yawn','scratch','hips','flex','cheer','laugh','ribbit','hop','oops','catch','dance','swat'].includes(act.k))return 0;act=null;ui()}
   if(kk=='head'&&n>=3){rct=null;anger=max(0,anger-3);begin('fall');return 1}
   rct={k:kk,s,t:T,n,d:{head:1.35,eye:1.4,chest:1.05,belly:1.6,hips:1.1,arm:1.25,leg:1.05}[kk]||1};idleQ=T+rct.d+1.2;
-  if(kk=='hips'){jmp={t:T+.24,d:.22,k:'yeow',s:1}}if(!quip(kk,.42,10))voice(kk=='belly'?(n>1?'laugh':'huff'):kk=='chest'?'hup':'ouch',.7);return 1}
+  if(kk=='hips'){jmp={t:T+.24,d:.22,k:'yeow',s:1}}if(!quip(kk,.6,4))voice(kk=='belly'?(n>1?'laugh':'huff'):kk=='chest'?'hup':'ouch',.7);return 1}
 // how he carries himself in Rondo: loose knees, busy eyes, and a proper reaction to everything
 function rondoBody(){const g=game;dgz=null;if(!g||g.k!='dodge')return;const t=T,b=abs(sin(t*4.4)),sw=sin(t*4.4);
   addT('py',-.045+.030*b);addT('srol',.055*sw);addT('prol',-.035*sw);addT('syaw',.10*sin(t*2.2));set('wide',.16);for(const k of['L','R']){addT(k+'y',.05+.035*sin(t*8.8+(k=='L'?0:1.4)));addT(k+'x',.03)}
@@ -1863,7 +1827,7 @@ $('snd').onclick=()=>{wake();snd=!snd;if(!snd)hush();$('snd').setAttribute('aria
 /* ---------- run ---------- */
 idleQ=1.2;tick(.001);$('wait').remove();
 let lt=0,run=!location.hash.startsWith('#test');
-window.tango={set critAt(v){critAt=v},tick,draw,ask,get st(){return{T,mode,act,want,ball,next,last,headTop,feet,B0,count,anger,crit,tongue,game,fl,camE,buds}},RP,rondoGo,life2:{get fish(){return fish},set fishAt(v){fishAt=v},get walk(){return walk},set bonkAt(v){bonkAt=v},set heronAt(v){heronAt=v},get tune(){return tune},REC,fit1,async render(){const o=ac,f=new OfflineAudioContext(1,44100*15.8,44100);ac=f;party();const b=await f.startRendering();ac=o;tune=null;return b.getChannelData(0)},get heron(){return heron},get padC(){return padC},fluster,beast,BDEF,get zoo(){return zoo},aimOf,LEG,quip,LINES,homeSet,goHome,homeTap,SPOT,ITEMS,HTABS,get home(){return home},get lampOn(){return lampOn},get wsh(){return wsh},get mudV(){return mudV},get sv(){return sv},feed,washOn,careUI,FOOD,VOX,recStart,recStop,get clip(){return clip},get spk(){return spk},get quipAt(){return quipAt},get rct(){return rct},get lip(){return[S.open.x,spk&&spk.on]},get talk(){return talk},frogVoice,stretch,VR,get keep(){return kpt},bonk,get man(){return man},set manAt(v){manAt=v},manGo},dodgeTo,get jumpH(){return jumpH},lane,boost,kickUp,shootAt,goalPt,get gw(){return gw},ask,play,S,sv,TASKS,ITEMS,task,earn,quick,rainOn(){rainEnd=T+16},begin2:begin,get qp(){return qp},locked,PICS,buddy,helpTick,lend,cover,setTool(t,h,z){tool=t;hue=h;sizeArt=z;trayUI()},ac(){return ac&&ac.state},rub(){return undo.length},get helper(){return helper},set night(v){nightOn=v;night=v?1:0},openSheet,today,hud,clo,get bx(){return bx},get fb(){return fb},part,spawn,begin,scr,poke,size,set orb(v){orb=orbT=v},verts:body.P.length/3};
+window.tango={set critAt(v){critAt=v},tick,draw,ask,get st(){return{T,mode,act,want,ball,next,last,headTop,feet,B0,count,anger,crit,tongue,game,fl,camE,buds}},RP,rondoGo,life2:{get fish(){return fish},set fishAt(v){fishAt=v},get walk(){return walk},set bonkAt(v){bonkAt=v},set heronAt(v){heronAt=v},get tune(){return tune},REC,fit1,async render(){const o=ac,f=new OfflineAudioContext(1,44100*15.8,44100);ac=f;party();const b=await f.startRendering();ac=o;tune=null;return b.getChannelData(0)},get heron(){return heron},get padC(){return padC},fluster,beast,BDEF,get zoo(){return zoo},aimOf,LEG,quip,homeSet,goHome,homeTap,SPOT,ITEMS,HTABS,get home(){return home},get lampOn(){return lampOn},get wsh(){return wsh},get mudV(){return mudV},get sv(){return sv},feed,washOn,careUI,FOOD,VOX,recStart,recStop,get clip(){return clip},get spk(){return spk},get quipAt(){return quipAt},get rct(){return rct},get lip(){return[S.open.x,spk&&spk.on]},get talk(){return talk},frogVoice,stretch,VR,get keep(){return kpt},bonk,get man(){return man},set manAt(v){manAt=v},manGo},dodgeTo,get jumpH(){return jumpH},lane,boost,kickUp,shootAt,goalPt,get gw(){return gw},ask,play,S,sv,TASKS,ITEMS,task,earn,quick,rainOn(){rainEnd=T+16},begin2:begin,get qp(){return qp},locked,PICS,buddy,helpTick,lend,cover,setTool(t,h,z){tool=t;hue=h;sizeArt=z;trayUI()},ac(){return ac&&ac.state},rub(){return undo.length},get helper(){return helper},set night(v){nightOn=v;night=v?1:0},openSheet,today,hud,clo,get bx(){return bx},get fb(){return fb},part,spawn,begin,scr,poke,size,set orb(v){orb=orbT=v},verts:body.P.length/3};
 const loop=t=>{const dt=clamp((t-lt)/1000,0,.05);lt=t;if(dt>0){tick(dt);if(!paint)draw(dt);else if((budAt=(budAt+1)%2)==0){draw(dt*2);buddy()}if(paint&&helper)helpTick()}requestAnimationFrame(loop)};
 if(run)requestAnimationFrame(loop);
 }
